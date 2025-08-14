@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> Mental Health Tracker</h1>
+            <p class="subtitle">Track your mental wellness journey</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-section="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+            <button class="nav-btn" data-section="mood-tracker">
+                <i class="fas fa-smile"></i> Mood Tracker
+            </button>
+            <button class="nav-btn" data-section="symptoms">
+                <i class="fas fa-notes-medical"></i> Symptoms
+            </button>
+            <button class="nav-btn" data-section="journal">
+                <i class="fas fa-book"></i> Journal
+            </button>
+            <button class="nav-btn" data-section="analytics">
+                <i class="fas fa-chart-line"></i> Analytics
+            </button>
+            <button class="nav-btn" data-section="goals">
+                <i class="fas fa-target"></i> Goals
+            </button>
+            <button class="nav-btn" data-section="tools">
+                <i class="fas fa-tools"></i> Tools
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Today's Mood</h3>
+                        <div id="today-mood" class="mood-display">
+                            <span class="mood-emoji">😐</span>
+                            <p>No mood recorded today</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Weekly Overview</h3>
+                        <canvas id="weekly-chart" width="300" height="200"></canvas>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="showSection('mood-tracker')">
+                                <i class="fas fa-plus"></i> Log Mood
+                            </button>
+                            <button class="action-btn" onclick="showSection('journal')">
+                                <i class="fas fa-edit"></i> Write Journal
+                            </button>
+                            <button class="action-btn" onclick="showSection('symptoms')">
+                                <i class="fas fa-clipboard-list"></i> Track Symptoms
+                            </button>
+                            <button class="action-btn" onclick="startBreathingExercise()">
+                                <i class="fas fa-lungs"></i> Breathing Exercise
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Recent Entries</h3>
+                        <div id="recent-entries" class="recent-list">
+                            <p>No recent entries</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Today's Coping Strategies</h3>
+                        <div id="coping-strategies" class="coping-list">
+                            <p>Log your mood to get personalized suggestions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Mood Triggers</h3>
+                        <div id="mood-triggers" class="triggers-list">
+                            <p>Track your mood to identify patterns</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Tracker Section -->
+            <section id="mood-tracker" class="section">
+                <div class="section-header">
+                    <h2>Mood Tracker</h2>
+                    <p>How are you feeling today?</p>
+                </div>
+                
+                <div class="mood-selector">
+                    <div class="mood-option" data-mood="5" data-emoji="😄">
+                        <span class="mood-emoji">😄</span>
+                        <span class="mood-label">Excellent</span>
+                    </div>
+                    <div class="mood-option" data-mood="4" data-emoji="🙂">
+                        <span class="mood-emoji">🙂</span>
+                        <span class="mood-label">Good</span>
+                    </div>
+                    <div class="mood-option" data-mood="3" data-emoji="😐">
+                        <span class="mood-emoji">😐</span>
+                        <span class="mood-label">Okay</span>
+                    </div>
+                    <div class="mood-option" data-mood="2" data-emoji="😔">
+                        <span class="mood-emoji">😔</span>
+                        <span class="mood-label">Bad</span>
+                    </div>
+                    <div class="mood-option" data-mood="1" data-emoji="😢">
+                        <span class="mood-emoji">😢</span>
+                        <span class="mood-label">Terrible</span>
+                    </div>
+                </div>
+                
+                <div class="mood-notes">
+                    <label for="mood-notes">Additional notes (optional):</label>
+                    <textarea id="mood-notes" placeholder="How was your day? What made you feel this way?"></textarea>
+                </div>
+                
+                <button id="save-mood" class="btn-primary">Save Mood Entry</button>
+            </section>
+
+            <!-- Symptoms Section -->
+            <section id="symptoms" class="section">
+                <div class="section-header">
+                    <h2>Symptom Tracker</h2>
+                    <p>Track your mental health symptoms</p>
+                </div>
+                
+                <div class="symptoms-grid">
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="anxiety">
+                            <span class="symptom-name">Anxiety</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="depression">
+                            <span class="symptom-name">Depression</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="insomnia">
+                            <span class="symptom-name">Insomnia</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="fatigue">
+                            <span class="symptom-name">Fatigue</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="irritability">
+                            <span class="symptom-name">Irritability</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <label>
+                            <input type="checkbox" name="symptom" value="stress">
+                            <span class="symptom-name">Stress</span>
+                        </label>
+                        <select class="severity-select">
+                            <option value="">Severity</option>
+                            <option value="1">Mild</option>
+                            <option value="2">Moderate</option>
+                            <option value="3">Severe</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="symptom-notes">
+                    <label for="symptom-notes">Additional notes:</label>
+                    <textarea id="symptom-notes" placeholder="Describe your symptoms in detail..."></textarea>
+                </div>
+                
+                <button id="save-symptoms" class="btn-primary">Save Symptom Entry</button>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journal" class="section">
+                <div class="section-header">
+                    <h2>Journal</h2>
+                    <p>Write about your thoughts and feelings</p>
+                </div>
+                
+                <div class="journal-form">
+                    <div class="journal-input">
+                        <label for="journal-title">Title:</label>
+                        <input type="text" id="journal-title" placeholder="Give your entry a title...">
+                    </div>
+                    
+                    <div class="journal-input">
+                        <label for="journal-content">Your thoughts:</label>
+                        <textarea id="journal-content" placeholder="Write about your day, thoughts, feelings, or anything on your mind..."></textarea>
+                    </div>
+                    
+                    <div class="journal-tags">
+                        <label>Tags:</label>
+                        <div class="tag-buttons">
+                            <button class="tag-btn" data-tag="grateful">Grateful</button>
+                            <button class="tag-btn" data-tag="stressed">Stressed</button>
+                            <button class="tag-btn" data-tag="happy">Happy</button>
+                            <button class="tag-btn" data-tag="sad">Sad</button>
+                            <button class="tag-btn" data-tag="anxious">Anxious</button>
+                            <button class="tag-btn" data-tag="productive">Productive</button>
+                        </div>
+                    </div>
+                    
+                    <button id="save-journal" class="btn-primary">Save Journal Entry</button>
+                </div>
+                
+                <div class="journal-entries">
+                    <h3>Recent Journal Entries</h3>
+                    <div id="journal-list"></div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="section-header">
+                    <h2>Analytics</h2>
+                    <p>View your mental health trends</p>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Mood Trends (Last 30 Days)</h3>
+                        <canvas id="mood-trend-chart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Symptom Frequency</h3>
+                        <canvas id="symptom-chart"></canvas>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number" id="avg-mood">-</span>
+                                <span class="stat-label">Average Mood</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="entries-count">0</span>
+                                <span class="stat-label">Total Entries</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="streak-days">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="section">
+                <div class="section-header">
+                    <h2>Mental Health Goals</h2>
+                    <p>Set and track your wellness objectives</p>
+                </div>
+                
+                <div class="goals-container">
+                    <div class="goals-form">
+                        <h3>Add New Goal</h3>
+                        <div class="goal-input">
+                            <label for="goal-title">Goal Title:</label>
+                            <input type="text" id="goal-title" placeholder="e.g., Practice mindfulness daily">
+                        </div>
+                        
+                        <div class="goal-input">
+                            <label for="goal-description">Description:</label>
+                            <textarea id="goal-description" placeholder="Describe your goal in detail..."></textarea>
+                        </div>
+                        
+                        <div class="goal-input">
+                            <label for="goal-category">Category:</label>
+                            <select id="goal-category">
+                                <option value="mood">Mood Improvement</option>
+                                <option value="stress">Stress Management</option>
+                                <option value="sleep">Sleep Quality</option>
+                                <option value="social">Social Connection</option>
+                                <option value="activity">Physical Activity</option>
+                                <option value="mindfulness">Mindfulness</option>
+                            </select>
+                        </div>
+                        
+                        <div class="goal-input">
+                            <label for="goal-deadline">Target Date:</label>
+                            <input type="date" id="goal-deadline">
+                        </div>
+                        
+                        <button id="save-goal" class="btn-primary">Add Goal</button>
+                    </div>
+                    
+                    <div class="goals-list">
+                        <h3>Your Goals</h3>
+                        <div id="goals-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section id="tools" class="section">
+                <div class="section-header">
+                    <h2>Wellness Tools</h2>
+                    <p>Tools to support your mental health journey</p>
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h3><i class="fas fa-lungs"></i> Breathing Exercise</h3>
+                        <p>Take a moment to breathe and relax</p>
+                        <button class="btn-secondary" onclick="startBreathingExercise()">Start Exercise</button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3><i class="fas fa-bell"></i> Reminder Settings</h3>
+                        <p>Set daily mood tracking reminders</p>
+                        <div class="reminder-settings">
+                            <label>
+                                <input type="checkbox" id="enable-reminders"> Enable Daily Reminders
+                            </label>
+                            <input type="time" id="reminder-time" value="20:00">
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3><i class="fas fa-download"></i> Data Management</h3>
+                        <p>Export and import your data</p>
+                        <div class="data-actions">
+                            <button class="btn-secondary" onclick="exportData()">Export Data</button>
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                            <button class="btn-secondary" onclick="document.getElementById('import-file').click()">Import Data</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3><i class="fas fa-moon"></i> Dark Mode</h3>
+                        <p>Toggle between light and dark themes</p>
+                        <button class="btn-secondary" onclick="toggleDarkMode()">Toggle Theme</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Breathing Exercise Modal -->
+    <div id="breathing-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBreathingExercise()">&times;</span>
+            <h2>Breathing Exercise</h2>
+            <div class="breathing-circle">
+                <div class="breathing-text">Breathe In</div>
+            </div>
+            <p class="breathing-instruction">Follow the circle to regulate your breathing</p>
+            <button class="btn-primary" onclick="closeBreathingExercise()">Finish</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
